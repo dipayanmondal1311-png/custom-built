@@ -570,6 +570,7 @@ button:focus-visible, a:focus-visible {
   grid-template-columns: 1fr 1fr;
   gap: clamp(55px, 8vw, 110px);
   align-items: center;
+  font-weight: 500;
 }
 .about-image-wrapper {
   position: relative;
