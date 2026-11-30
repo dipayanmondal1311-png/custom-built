@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // ------------------------------------------
 
         if (/^(hi|hello|hey|hii|hiii|হ্যালো|নমস্কার)$/.test(text)) {
-            return "Hello! Welcome to HEERA Photography. How can we help you make your special moments unforgettable?";
+            return "Hello! Welcome to HEERA Photography Jaipur. How can we help you make your special moments unforgettable?";
         }
 
       // ------------------------------------------
@@ -157,7 +157,7 @@ if (asksPrice) {
         "prices start",
         "beginning price"
     )) {
-        return "Our photography packages start from INR 10,000/-. The final price depends on the type of event, coverage duration, location and your specific requirements. Feel free to contact HEERA Photography for a personalised quote.";
+        return "Our photography packages start from INR 10,000/-. The final price depends on the type of event, coverage duration, location and your specific requirements. Feel free to contact our team for a personalised quote.";
     }
 
     // Pre-wedding pricing
@@ -167,12 +167,12 @@ if (asksPrice) {
         "couple shoot",
         "engagement shoot"
     )) {
-        return "Our pre-wedding shoot charges depend on the location, shoot duration, and the photography package you choose. Please contact HEERA Photography for the latest pricing and a personalised quote. We don't want to give you an incorrect price.";
+        return "Our pre-wedding shoot charges depend on the location, shoot duration, and the photography package you choose. Please contact out team for the latest pricing and a personalised quote. We don't want to give you an incorrect price.";
     }
 
     // Candid photography pricing
     if (has("candid")) {
-        return "Our candid photography charges depend on your event, coverage duration, and requirements. Please contact HEERA Photography for the latest pricing and a personalised quote.";
+        return "Our candid photography charges depend on your event, coverage duration, and requirements. Please contact our for the latest pricing and a personalised quote.";
     }
 
     // Cinematic film pricing
@@ -182,11 +182,11 @@ if (asksPrice) {
         "wedding video",
         "wedding film"
     )) {
-        return "Our cinematic film packages depend on the event, coverage duration, and requirements. Please contact HEERA Photography for the latest pricing and a personalised quote.";
+        return "Our cinematic film packages depend on the event, coverage duration, and requirements. Please contact our team for the latest pricing and a personalised quote.";
     }
 
     // General pricing
-    return "Our photography packages start from INR 10,000/-. The final price depends on the type of event, coverage duration, location and your specific requirements. Feel free to contact HEERA Photography for a personalised quote.";
+    return "Our photography packages start from INR 10,000/-. The final price depends on the type of event, coverage duration, location and your specific requirements. Feel free to contact our team for a personalised quote.";
     }
         // ------------------------------------------
         // BOOKING AND AVAILABILITY
