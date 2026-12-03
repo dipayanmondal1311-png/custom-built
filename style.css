@@ -7876,6 +7876,7 @@ body.contact-page .site-header .nav-logo .brand-tagline {
         background-size: cover;
         background-position: center center;
         background-repeat: no-repeat;
+        background-attachment: fixed !important;
     }
 
     .services-heritage-background img {
