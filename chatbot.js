@@ -509,3 +509,21 @@ if (has(
     });
 
 });
+
+/* ==========================================
+   HEERA PRELOADER
+========================================== */
+
+window.addEventListener("load", function () {
+
+    const preloader = document.getElementById("preloader");
+
+    if (!preloader) return;
+
+    preloader.classList.add("preloader-hidden");
+
+    setTimeout(() => {
+        preloader.style.display = "none";
+    }, 700);
+
+});
