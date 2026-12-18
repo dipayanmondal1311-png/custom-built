@@ -1361,3 +1361,234 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
+/* ==========================================
+   HEERA — WEDDING PORTFOLIO GALLERY
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const galleryGrid = document.getElementById("hpGalleryGrid");
+    const filterButtons = document.querySelectorAll(".hp-gallery-filter");
+
+    const lightbox = document.getElementById("hpGalleryLightbox");
+    const preview = document.getElementById("hpGalleryPreview");
+
+    const closeButton = document.getElementById("hpGalleryClose");
+    const prevButton = document.getElementById("hpGalleryPrev");
+    const nextButton = document.getElementById("hpGalleryNext");
+
+    if (!galleryGrid) return;
+
+
+    // 12 IMAGE SLOTS FOR EACH CATEGORY
+
+    const categories = {
+        couple: 12,
+        bride: 12,
+        groom: 12,
+        family: 12
+    };
+
+    let currentCategory = "couple";
+    let currentIndex = 0;
+    let currentImages = [];
+
+
+    // CREATE IMAGE PATHS AUTOMATICALLY
+
+    function getImages(category) {
+
+        return Array.from(
+            { length: categories[category] },
+            (_, index) => {
+
+                const number = String(index + 1).padStart(2, "0");
+
+                return {
+                    src: `images/gallery/${category}-${number}.jpg`,
+                    label: `${category} ${number}`,
+                    number
+                };
+
+            }
+        );
+
+    }
+
+
+    // DISPLAY GALLERY
+
+    function renderGallery(category) {
+
+        currentCategory = category;
+        currentImages = getImages(category);
+
+        galleryGrid.innerHTML = "";
+
+        currentImages.forEach((item, index) => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+            card.className = "hp-gallery-card";
+
+            card.setAttribute(
+                "aria-label",
+                `View ${category} photograph ${item.number}`
+            );
+
+            const img = document.createElement("img");
+
+            img.src = item.src;
+            img.alt = `${category} wedding photography ${item.number}`;
+            img.loading = "lazy";
+
+            const label = document.createElement("span");
+
+            label.className = "hp-gallery-card-label";
+            label.textContent = item.label;
+
+            const placeholder = document.createElement("span");
+
+            placeholder.className = "hp-gallery-placeholder";
+            placeholder.textContent = `PHOTO ${item.number}`;
+
+            img.addEventListener("error", () => {
+                card.classList.add("image-missing");
+            });
+
+            img.addEventListener("load", () => {
+                card.classList.remove("image-missing");
+            });
+
+            card.append(img, label, placeholder);
+
+            card.addEventListener("click", () => {
+
+                if (!img.complete || img.naturalWidth === 0) return;
+
+                openLightbox(index);
+
+            });
+
+            galleryGrid.appendChild(card);
+
+        });
+
+    }
+
+
+    // FILTER BUTTONS
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const category = button.dataset.category;
+
+            filterButtons.forEach(item => {
+
+                const active = item === button;
+
+                item.classList.toggle("active", active);
+                item.setAttribute("aria-pressed", String(active));
+
+            });
+
+            renderGallery(category);
+
+        });
+
+    });
+
+
+    // OPEN LIGHTBOX
+
+    function openLightbox(index) {
+
+        currentIndex = index;
+
+        const image = currentImages[currentIndex];
+
+        preview.src = image.src;
+        preview.alt = image.label;
+
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    // CLOSE LIGHTBOX
+
+    function closeLightbox() {
+
+        lightbox.hidden = true;
+        preview.src = "";
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    // CHANGE IMAGE
+
+    function changeImage(direction) {
+
+        currentIndex =
+            (currentIndex + direction + currentImages.length)
+            % currentImages.length;
+
+        const image = currentImages[currentIndex];
+
+        preview.src = image.src;
+        preview.alt = image.label;
+
+    }
+
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    prevButton.addEventListener("click", () => {
+        changeImage(-1);
+    });
+
+    nextButton.addEventListener("click", () => {
+        changeImage(1);
+    });
+
+
+    // CLOSE ON BACKGROUND CLICK
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+
+    // KEYBOARD CONTROLS
+
+    document.addEventListener("keydown", event => {
+
+        if (lightbox.hidden) return;
+
+        if (event.key === "Escape") closeLightbox();
+
+        if (event.key === "ArrowLeft") changeImage(-1);
+
+        if (event.key === "ArrowRight") changeImage(1);
+
+    });
+
+
+    // INITIAL GALLERY
+
+    renderGallery("couple");
+
+});
+
+
