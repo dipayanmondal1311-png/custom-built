@@ -1300,3 +1300,64 @@ const counterObserver = new IntersectionObserver((entries, observer) => {
 counters.forEach(counter => {
     counterObserver.observe(counter);
 });
+
+
+
+/* ==========================================
+   12. FAQ ACCORDION
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const faqItems = document.querySelectorAll(".hp-faq-item");
+
+    faqItems.forEach(function (item) {
+
+        const question = item.querySelector(".hp-faq-question");
+        const answer = item.querySelector(".hp-faq-answer");
+        const icon = item.querySelector(".hp-faq-icon");
+
+        question.addEventListener("click", function () {
+
+            const isOpen = item.classList.contains("active");
+
+            // Close all other FAQs
+
+            faqItems.forEach(function (otherItem) {
+
+                otherItem.classList.remove("active");
+
+                const otherQuestion =
+                    otherItem.querySelector(".hp-faq-question");
+
+                const otherAnswer =
+                    otherItem.querySelector(".hp-faq-answer");
+
+                const otherIcon =
+                    otherItem.querySelector(".hp-faq-icon");
+
+                otherQuestion.setAttribute("aria-expanded", "false");
+                otherAnswer.setAttribute("aria-hidden", "true");
+                otherIcon.textContent = "+";
+
+            });
+
+            // Toggle clicked FAQ
+
+            if (!isOpen) {
+
+                item.classList.add("active");
+
+                question.setAttribute("aria-expanded", "true");
+                answer.setAttribute("aria-hidden", "false");
+
+                icon.textContent = "−";
+
+            }
+
+        });
+
+    });
+
+});
+
