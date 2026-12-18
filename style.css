@@ -9848,3 +9848,50 @@ body.contact-page .site-header .nav-logo .brand-tagline {
 
 }
 
+
+/* FIX — SERVICE CARD HOVER ANIMATION */
+
+.services-section .service-card {
+    transition:
+        transform .6s cubic-bezier(.2,.7,.2,1),
+        border-color .5s ease,
+        box-shadow .5s ease,
+        background .5s ease;
+}
+
+.services-section .service-card .service-image img {
+    transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Desktop mouse hover */
+
+.services-section .service-card:hover,
+.services-section .service-card.reveal.visible:hover {
+    transform: translateY(-9px) !important;
+    border-color: rgba(198,161,91,.8);
+    background: #141414;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.4),
+        0 0 30px rgba(198,161,91,.2);
+}
+
+.services-section .service-card:hover .service-image img {
+    transform: scale(1.12);
+}
+
+/* Mobile touch */
+
+@media (hover: none) {
+    .services-section .service-card:active .service-image img {
+        transform: scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services-section .service-card,
+    .services-section .service-card .service-image img {
+        transition: none !important;
+    }
+}
+
