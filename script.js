@@ -1592,6 +1592,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
 /* ==========================================
    NAVBAR WHATSAPP DROPDOWN
 ========================================== */
@@ -1602,6 +1603,10 @@ const whatsappDropdown = document.getElementById(
 
 const whatsappTrigger = document.getElementById(
     "navWhatsappTrigger"
+);
+
+const whatsappMenuToggle = document.getElementById(
+    "menuToggle"
 );
 
 if (whatsappDropdown && whatsappTrigger) {
@@ -1617,6 +1622,8 @@ if (whatsappDropdown && whatsappTrigger) {
 
     }
 
+    // Toggle Dropdown
+
     whatsappTrigger.addEventListener("click", function (event) {
 
         event.stopPropagation();
@@ -1628,6 +1635,12 @@ if (whatsappDropdown && whatsappTrigger) {
             String(isOpen)
         );
 
+    });
+
+    // Prevent clicks inside dropdown from closing it
+
+    whatsappDropdown.addEventListener("click", function (event) {
+        event.stopPropagation();
     });
 
     // Close when clicking outside
@@ -1650,32 +1663,26 @@ if (whatsappDropdown && whatsappTrigger) {
 
     });
 
-    // Close after selecting an option
+    // Close after selecting WhatsApp or Call
 
     whatsappDropdown.querySelectorAll(".nav-whatsapp-menu a")
         .forEach(link => {
 
-            link.addEventListener("click", closeWhatsappDropdown);
+            link.addEventListener("click", function () {
+                closeWhatsappDropdown();
+            });
 
         });
 
-    // Close dropdown when mobile navigation closes
+    // Close when mobile navigation toggle is clicked
 
-    if (menuToggle) {
+    if (whatsappMenuToggle) {
 
-        menuToggle.addEventListener("click", closeWhatsappDropdown);
+        whatsappMenuToggle.addEventListener(
+            "click",
+            closeWhatsappDropdown
+        );
 
     }
 
-    // Close on desktop hover exit
-
-    whatsappDropdown.addEventListener("mouseleave", function () {
-
-        if (window.innerWidth > 780) {
-            closeWhatsappDropdown();
-        }
-
-    });
-
 }
-
