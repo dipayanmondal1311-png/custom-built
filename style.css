@@ -9895,3 +9895,234 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     }
 }
 
+
+
+/* ==========================================
+   NAVBAR WHATSAPP DROPDOWN
+========================================== */
+
+.nav-whatsapp-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Trigger Button */
+
+.nav-whatsapp-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 0 5px;
+
+    border: none;
+    background: transparent;
+
+    color: rgba(245,240,232,.86);
+
+    font-family: var(--body-font);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.nav-whatsapp-trigger > .fa-whatsapp {
+    color: #25D366;
+    font-size: 17px;
+}
+
+.nav-whatsapp-trigger:hover,
+.nav-whatsapp-dropdown.active .nav-whatsapp-trigger {
+    color: var(--gold-light);
+}
+
+.dropdown-arrow {
+    font-size: 8px;
+    transition: transform .3s ease;
+}
+
+.nav-whatsapp-dropdown.active .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+
+.nav-whatsapp-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+
+    width: 235px;
+    padding: 9px;
+
+    background: rgba(12,12,12,.98);
+    border: 1px solid rgba(198,161,91,.35);
+
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, 10px);
+
+    transition:
+        opacity .3s ease,
+        visibility .3s ease,
+        transform .3s ease;
+
+    z-index: 1100;
+}
+
+/* Small Golden Top Line */
+
+.nav-whatsapp-menu::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 20%;
+
+    width: 60%;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+/* Open State */
+
+.nav-whatsapp-dropdown.active .nav-whatsapp-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translate(-50%, 0);
+}
+
+/* Dropdown Links */
+
+.nav-whatsapp-menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 12px;
+
+    color: var(--ivory);
+
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+
+.nav-whatsapp-menu a:hover {
+    background: rgba(198,161,91,.10);
+    transform: translateX(3px);
+}
+
+/* Icons */
+
+.nav-whatsapp-menu a > i {
+    width: 22px;
+    font-size: 19px;
+    color: #25D366;
+    text-align: center;
+}
+
+.nav-whatsapp-menu a:last-child > i {
+    color: var(--gold);
+}
+
+/* Text */
+
+.nav-whatsapp-menu a span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-whatsapp-menu a strong {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.nav-whatsapp-menu a small {
+    color: rgba(245,240,232,.5);
+    font-size: 9px;
+    letter-spacing: .3px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 780px) {
+
+    .nav-whatsapp-dropdown {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .nav-whatsapp-trigger {
+        min-height: auto;
+        padding: 8px 12px;
+
+        font-family: var(--heading-font);
+        font-size: 25px;
+        font-weight: 400;
+        letter-spacing: .3px;
+    }
+
+    .nav-whatsapp-trigger > .fa-whatsapp {
+        font-size: 22px;
+    }
+
+    .dropdown-arrow {
+        font-size: 10px;
+    }
+
+    .nav-whatsapp-menu {
+        position: relative;
+        top: auto;
+        left: auto;
+
+        width: min(100%, 280px);
+        margin-top: 12px;
+
+        transform: translateY(10px);
+        background: rgba(255,255,255,.035);
+    }
+
+    .nav-whatsapp-dropdown.active .nav-whatsapp-menu {
+        transform: translateY(0);
+    }
+
+    .nav-whatsapp-menu a {
+        padding: 14px;
+    }
+
+    .nav-whatsapp-menu a strong {
+        font-size: 12px;
+    }
+
+    .nav-whatsapp-menu a small {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .nav-whatsapp-trigger {
+        font-size: 23px;
+    }
+
+}
+
+
