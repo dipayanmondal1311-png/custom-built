@@ -9362,3 +9362,365 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     }
 }
 
+
+
+/* ==========================================
+   FEATURED WEDDING PORTFOLIO GALLERY
+========================================== */
+
+.hp-gallery-showcase {
+    width: 100%;
+    margin-bottom: 110px;
+}
+
+/* HEADING */
+
+.hp-gallery-heading {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.hp-gallery-heading h2 {
+    margin: 17px 0;
+    color: var(--ivory);
+    font-family: var(--heading-font);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.hp-gallery-heading h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hp-gallery-heading p {
+    max-width: 530px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-family: var(--body-font);
+    font-size: 11px;
+    line-height: 2;
+}
+
+
+/* FILTER BUTTONS */
+
+.hp-gallery-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.hp-gallery-filter {
+    min-width: 105px;
+    padding: 13px 23px;
+
+    border: 1px solid rgba(198,161,91,.35);
+    background: transparent;
+
+    color: var(--ivory);
+    font-family: var(--body-font);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all .35s ease;
+}
+
+.hp-gallery-filter:hover,
+.hp-gallery-filter.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+}
+
+
+/* GALLERY GRID */
+
+.hp-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.hp-gallery-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    padding: 0;
+    border: 1px solid rgba(198,161,91,.12);
+
+    background: #171512;
+    overflow: hidden;
+    cursor: pointer;
+
+    animation: hpGalleryFade .45s ease both;
+}
+
+.hp-gallery-card:nth-child(5n + 2) {
+    aspect-ratio: 4 / 4.5;
+}
+
+.hp-gallery-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.hp-gallery-card:hover img {
+    transform: scale(1.07);
+}
+
+
+/* IMAGE HOVER OVERLAY */
+
+.hp-gallery-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.65),
+        transparent 65%
+    );
+
+    opacity: .65;
+    transition: opacity .35s ease;
+}
+
+.hp-gallery-card:hover::after {
+    opacity: 1;
+}
+
+.hp-gallery-card-label {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    bottom: 13px;
+
+    color: var(--ivory);
+    font-family: var(--body-font);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* IMAGE PLACEHOLDERS */
+
+.hp-gallery-card.image-missing {
+    display: grid;
+    place-items: center;
+    cursor: default;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(198,161,91,.12),
+            transparent 65%
+        ),
+        #171512;
+}
+
+.hp-gallery-card.image-missing img {
+    display: none;
+}
+
+.hp-gallery-placeholder {
+    position: absolute;
+    z-index: 2;
+
+    color: rgba(198,161,91,.65);
+    font-family: var(--heading-font);
+    font-size: 17px;
+    text-align: center;
+}
+
+.hp-gallery-card.image-missing::after {
+    display: none;
+}
+
+
+/* GALLERY NOTE */
+
+.hp-gallery-note {
+    margin-top: 25px;
+    color: var(--muted);
+    font-family: var(--heading-font);
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* LIGHTBOX */
+
+.hp-gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 80px;
+    background: rgba(0,0,0,.96);
+}
+
+.hp-gallery-lightbox[hidden] {
+    display: none !important;
+}
+
+.hp-gallery-lightbox > img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.hp-gallery-close,
+.hp-gallery-prev,
+.hp-gallery-next {
+    position: absolute;
+    border: 1px solid rgba(198,161,91,.5);
+    background: #111;
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.hp-gallery-close:hover,
+.hp-gallery-prev:hover,
+.hp-gallery-next:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.hp-gallery-close {
+    top: 25px;
+    right: 30px;
+    width: 42px;
+    height: 42px;
+    font-size: 27px;
+}
+
+.hp-gallery-prev,
+.hp-gallery-next {
+    top: 50%;
+    width: 43px;
+    height: 43px;
+    transform: translateY(-50%);
+    font-size: 16px;
+}
+
+.hp-gallery-prev { left: 25px; }
+.hp-gallery-next { right: 25px; }
+
+
+@keyframes hpGalleryFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .hp-gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 780px) {
+
+    .hp-gallery-showcase {
+        margin-bottom: 75px;
+    }
+
+    .hp-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .hp-gallery-filters {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .hp-gallery-filter {
+        min-width: 0;
+        padding: 12px 17px;
+        font-size: 9px;
+    }
+
+    .hp-gallery-card {
+        aspect-ratio: 3 / 4;
+    }
+
+    .hp-gallery-lightbox {
+        padding: 65px 15px;
+    }
+
+    .hp-gallery-prev { left: 8px; }
+    .hp-gallery-next { right: 8px; }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .hp-gallery-heading {
+        margin-bottom: 28px;
+    }
+
+    .hp-gallery-heading h2 {
+        font-size: 36px;
+    }
+
+    .hp-gallery-heading p {
+        font-size: 10px;
+        padding: 0 8px;
+    }
+
+    .hp-gallery-filter {
+        padding: 10px 13px;
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .hp-gallery-grid {
+        gap: 6px;
+    }
+
+    .hp-gallery-card-label {
+        left: 8px;
+        bottom: 9px;
+        font-size: 7px;
+    }
+
+}
+
+
