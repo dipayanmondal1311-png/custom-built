@@ -9919,31 +9919,37 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     padding: 0 5px;
 
     border: none;
+    outline: none;
     background: transparent;
 
-    color: rgba(245,240,232,.86);
-
-    font-family: var(--body-font);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
-
     cursor: pointer;
-    transition: color var(--transition);
+
+    color: #25D366;
+
+    transition: transform .3s ease;
 }
+
+/* WhatsApp Icon */
 
 .nav-whatsapp-trigger > .fa-whatsapp {
     color: #25D366;
-    font-size: 17px;
+    font-size: 27px;
+
+    transition:
+        transform .3s ease,
+        color .3s ease;
 }
 
-.nav-whatsapp-trigger:hover,
-.nav-whatsapp-dropdown.active .nav-whatsapp-trigger {
-    color: var(--gold-light);
+.nav-whatsapp-trigger:hover > .fa-whatsapp {
+    transform: scale(1.15);
 }
+
+/* Dropdown Arrow */
 
 .dropdown-arrow {
-    font-size: 8px;
+    font-size: 9px;
+    color: var(--ivory);
+
     transition: transform .3s ease;
 }
 
@@ -10025,7 +10031,7 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     transform: translateX(3px);
 }
 
-/* Icons */
+/* Dropdown Icons */
 
 .nav-whatsapp-menu a > i {
     width: 22px;
@@ -10038,7 +10044,7 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     color: var(--gold);
 }
 
-/* Text */
+/* Dropdown Text */
 
 .nav-whatsapp-menu a span {
     display: flex;
@@ -10070,17 +10076,13 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     }
 
     .nav-whatsapp-trigger {
-        min-height: auto;
+        min-height: 44px;
         padding: 8px 12px;
-
-        font-family: var(--heading-font);
-        font-size: 25px;
-        font-weight: 400;
-        letter-spacing: .3px;
+        gap: 10px;
     }
 
     .nav-whatsapp-trigger > .fa-whatsapp {
-        font-size: 22px;
+        font-size: 30px;
     }
 
     .dropdown-arrow {
@@ -10096,6 +10098,7 @@ body.contact-page .site-header .nav-logo .brand-tagline {
         margin-top: 12px;
 
         transform: translateY(10px);
+
         background: rgba(255,255,255,.035);
     }
 
@@ -10117,12 +10120,12 @@ body.contact-page .site-header .nav-logo .brand-tagline {
 
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 520px) {
 
-    .nav-whatsapp-trigger {
-        font-size: 23px;
+    .nav-whatsapp-trigger > .fa-whatsapp {
+        font-size: 30px;
     }
 
 }
-
-
