@@ -1592,3 +1592,90 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+/* ==========================================
+   NAVBAR WHATSAPP DROPDOWN
+========================================== */
+
+const whatsappDropdown = document.getElementById(
+    "navWhatsappDropdown"
+);
+
+const whatsappTrigger = document.getElementById(
+    "navWhatsappTrigger"
+);
+
+if (whatsappDropdown && whatsappTrigger) {
+
+    function closeWhatsappDropdown() {
+
+        whatsappDropdown.classList.remove("active");
+
+        whatsappTrigger.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+    whatsappTrigger.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        const isOpen = whatsappDropdown.classList.toggle("active");
+
+        whatsappTrigger.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+    });
+
+    // Close when clicking outside
+
+    document.addEventListener("click", function (event) {
+
+        if (!whatsappDropdown.contains(event.target)) {
+            closeWhatsappDropdown();
+        }
+
+    });
+
+    // Close with Escape key
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeWhatsappDropdown();
+        }
+
+    });
+
+    // Close after selecting an option
+
+    whatsappDropdown.querySelectorAll(".nav-whatsapp-menu a")
+        .forEach(link => {
+
+            link.addEventListener("click", closeWhatsappDropdown);
+
+        });
+
+    // Close dropdown when mobile navigation closes
+
+    if (menuToggle) {
+
+        menuToggle.addEventListener("click", closeWhatsappDropdown);
+
+    }
+
+    // Close on desktop hover exit
+
+    whatsappDropdown.addEventListener("mouseleave", function () {
+
+        if (window.innerWidth > 780) {
+            closeWhatsappDropdown();
+        }
+
+    });
+
+}
+
