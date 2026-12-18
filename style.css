@@ -9052,11 +9052,24 @@ body.contact-page .site-header .nav-logo .brand-tagline {
    12. FAQ SECTION
 ========================================== */
 
+
 .hp-faq-section {
     position: relative;
     width: 100%;
     padding: 110px 24px;
-    background: #080808;
+
+    background:
+        linear-gradient(
+            rgba(8, 8, 8, 0.58),
+            rgba(8, 8, 8, 0.72)
+        ),
+        url('../images/faq-wedding-bg.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
     overflow: hidden;
 }
 
@@ -9332,3 +9345,20 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     }
 
 }
+
+
+@media (max-width: 768px) {
+    .hp-faq-section {
+        background:
+            linear-gradient(
+                rgba(8, 8, 8, 0.55),
+                rgba(8, 8, 8, 0.75)
+            ),
+            url('../images/faq-mobile-bg.png');
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
