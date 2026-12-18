@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("click", (event) => {
 
         const clickable = event.target.closest(
-            "button, a, [role='button']"
+    "button, a, [role='button'], .nav-whatsapp-trigger"
         );
 
         if (!clickable || clickable.disabled) return;
