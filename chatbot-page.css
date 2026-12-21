@@ -9,6 +9,7 @@
     min-height: 100vh;
 }
 
+
 /* PAGE LAYOUT */
 
 .heera-chatbot-main {
@@ -48,6 +49,7 @@
     gap: 55px;
     align-items: center;
 }
+
 
 /* INTRO */
 
@@ -129,6 +131,7 @@
     background: #C6A15B;
 }
 
+
 /* CHAT CARD */
 
 .heera-chat-interface {
@@ -145,6 +148,7 @@
         0 30px 80px rgba(0,0,0,.45),
         0 0 30px rgba(198,161,91,.04);
 }
+
 
 /* HEADER */
 
@@ -210,6 +214,7 @@
     border: 1px solid rgba(198,161,91,.25);
     padding: 7px 9px;
 }
+
 
 /* MESSAGES */
 
@@ -279,6 +284,7 @@
     margin-top: 16px;
 }
 
+
 /* CHAT BUBBLES */
 
 .message {
@@ -306,6 +312,7 @@
     border: 1px solid rgba(198,161,91,.12);
     border-bottom-left-radius: 3px;
 }
+
 
 /* COMPACT TYPING INDICATOR */
 
@@ -373,11 +380,13 @@
         opacity: .35;
         transform: translateY(0);
     }
+
     to {
         opacity: 1;
         transform: translateY(-3px);
     }
 }
+
 
 /* SUGGESTIONS */
 
@@ -424,6 +433,7 @@
     background: rgba(198,161,91,.08);
     color: #F5F0E8;
 }
+
 
 /* INPUT */
 
@@ -488,6 +498,7 @@
     margin: 10px 0 0;
 }
 
+
 /* FOOTER */
 
 .heera-chatbot-footer {
@@ -514,6 +525,7 @@
     display: none;
 }
 
+
 /* AVATAR IMAGES */
 
 .heera-chat-page-avatar img,
@@ -525,9 +537,11 @@
     display: block;
 }
 
+
 /* TABLET */
 
 @media (max-width: 1000px) {
+
     .heera-chatbot-main {
         padding: 50px 4%;
     }
@@ -566,9 +580,11 @@
     }
 }
 
+
 /* MOBILE */
 
 @media (max-width: 600px) {
+
     .heera-chatbot-main {
         padding: 105px 14px 28px;
         min-height: auto;
@@ -795,9 +811,11 @@
     }
 }
 
+
 /* SMALLER PHONES */
 
 @media (max-width: 380px) {
+
     .heera-chatbot-main {
         padding-left: 10px;
         padding-right: 10px;
@@ -825,6 +843,7 @@
     }
 }
 
+
 /* PRELOADER HIDE ANIMATION */
 
 .preloader {
@@ -837,4 +856,141 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+}
+
+
+/* ==========================================
+   LANGUAGE SELECTION — HEERA AI
+========================================== */
+
+.heera-language-screen {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 12px;
+    box-sizing: border-box;
+}
+
+.heera-language-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #080808;
+    background: linear-gradient(135deg, #E8C56F, #B88732);
+    font-size: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 28px rgba(198,161,91,.14);
+}
+
+.heera-language-eyebrow {
+    color: #C6A15B;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+}
+
+.heera-language-screen h3 {
+    color: #F5F0E8;
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 400;
+    margin: 10px 0 7px;
+}
+
+.heera-language-screen > p {
+    color: rgba(245,240,232,.58);
+    font-size: 11px;
+    line-height: 1.7;
+    max-width: 280px;
+    margin: 0 0 24px;
+}
+
+.heera-language-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 390px);
+}
+
+.heera-language-option {
+    min-width: 0;
+    min-height: 145px;
+    padding: 17px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #F5F0E8;
+    background: linear-gradient(145deg, #1B1A17, #121210);
+    border: 1px solid rgba(198,161,91,.24);
+    border-radius: 13px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.heera-language-option:hover,
+.heera-language-option:focus-visible {
+    border-color: #C6A15B;
+    background: rgba(198,161,91,.09);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.heera-language-script {
+    color: #C6A15B;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.heera-language-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.heera-language-subtitle {
+    color: rgba(245,240,232,.48);
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.heera-chat-interface:not(.language-selected) .heera-chat-welcome-message,
+.heera-chat-interface:not(.language-selected) .heera-chat-page-suggestions,
+.heera-chat-interface:not(.language-selected) .heera-chat-page-input-area {
+    display: none;
+}
+
+.heera-chat-interface.language-selected .heera-language-screen {
+    display: none;
+}
+
+
+@media (max-width: 600px) {
+
+    .heera-language-screen {
+        padding: 18px 2px;
+    }
+
+    .heera-language-options {
+        gap: 9px;
+    }
+
+    .heera-language-option {
+        min-height: 128px;
+        padding: 13px 7px;
+    }
+
+    .heera-language-screen > p {
+        font-size: 10px;
+        margin-bottom: 19px;
+    }
 }
