@@ -1686,3 +1686,104 @@ if (whatsappDropdown && whatsappTrigger) {
     }
 
 }
+
+
+
+/* ==========================================
+   WHY CHOOSE US — PREMIUM SCROLL REVEAL
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const whySection = document.querySelector(
+        ".hp-why-section"
+    );
+
+    if (!whySection) return;
+
+
+    const revealElements = [
+
+        whySection.querySelector(".hp-why-header"),
+
+        ...whySection.querySelectorAll(".hp-why-card"),
+
+        whySection.querySelector(".hp-why-bottom")
+
+    ].filter(Boolean);
+
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+
+    /* RESPECT REDUCED MOTION */
+
+    if (reducedMotion.matches) return;
+
+
+    /* ADD REVEAL CLASSES */
+
+    revealElements.forEach((element, index) => {
+
+        element.classList.add("hp-why-reveal");
+
+        element.style.setProperty(
+            "--hp-why-delay",
+            `${index === 0 ? 0 : Math.min(index * 110, 650)}ms`
+        );
+
+    });
+
+
+    /* INTERSECTION OBSERVER */
+
+    if ("IntersectionObserver" in window) {
+
+        const whyObserver = new IntersectionObserver(
+
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "hp-why-visible"
+                        );
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            }
+
+        );
+
+
+        revealElements.forEach(element => {
+
+            whyObserver.observe(element);
+
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+
+            element.classList.add("hp-why-visible");
+
+        });
+
+    }
+
+});
+
