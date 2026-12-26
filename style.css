@@ -12056,3 +12056,12 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     }
 
 }
+
+
+
+/* Hide WhatsApp Dropdown Arrow */
+
+.nav-whatsapp-trigger .dropdown-arrow {
+    display: none !important;
+}
+
