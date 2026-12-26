@@ -11896,3 +11896,163 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     animation-duration: 3s !important;
 }
 
+
+/* ==========================================
+   HEERA — MOBILE FLOATING WHATSAPP BUTTON
+========================================== */
+
+@media (max-width: 780px) {
+
+    /* Floating WhatsApp Container */
+
+    .nav-whatsapp-dropdown.whatsapp-floating-mobile {
+
+        position: fixed !important;
+
+        right: 30px !important;
+        bottom: calc(28px + 92px + 14px) !important;
+
+        z-index: 10001 !important;
+
+        display: flex !important;
+
+        width: auto !important;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-direction: column;
+
+    }
+
+
+    /* WhatsApp Floating Button */
+
+    .whatsapp-floating-mobile .nav-whatsapp-trigger {
+
+        display: flex !important;
+
+        width: 60px !important;
+        height: 60px !important;
+
+        min-width: 60px !important;
+        min-height: 60px !important;
+
+        padding: 0 !important;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 3px;
+
+        border: 1px solid rgba(37,211,102,.75) !important;
+
+        border-radius: 50% !important;
+
+        background: rgba(10,10,10,.96) !important;
+
+        box-shadow:
+            0 5px 22px rgba(0,0,0,.5),
+            0 0 18px rgba(37,211,102,.16);
+
+        transition: .3s ease;
+
+    }
+
+
+    /* WhatsApp Icon */
+
+    .whatsapp-floating-mobile .fa-whatsapp {
+
+        font-size: 29px !important;
+
+        color: #25D366 !important;
+
+    }
+
+
+    /* Dropdown Arrow */
+
+    .whatsapp-floating-mobile .dropdown-arrow {
+
+        font-size: 8px !important;
+
+        color: #C6A15B !important;
+
+    }
+
+
+    /* Floating Dropdown Menu */
+
+    .whatsapp-floating-mobile .nav-whatsapp-menu {
+
+        position: absolute !important;
+
+        top: auto !important;
+        bottom: calc(100% + 12px) !important;
+
+        right: 0 !important;
+        left: auto !important;
+
+        width: 255px !important;
+        max-width: calc(100vw - 35px) !important;
+
+        margin: 0 !important;
+
+        background: rgba(10,10,10,.98) !important;
+
+        border: 1px solid rgba(198,161,91,.4);
+
+        transform: translateY(10px) !important;
+
+        box-shadow: 0 12px 35px rgba(0,0,0,.55);
+
+    }
+
+
+    /* Open Dropdown */
+
+    .whatsapp-floating-mobile.active .nav-whatsapp-menu {
+
+        opacity: 1 !important;
+
+        visibility: visible !important;
+
+        pointer-events: auto !important;
+
+        transform: translateY(0) !important;
+
+    }
+
+}
+
+
+/* SMALL MOBILE POSITIONING */
+
+@media (max-width: 480px) {
+
+    .nav-whatsapp-dropdown.whatsapp-floating-mobile {
+
+        right: 16px !important;
+
+        bottom: calc(18px + 78px + 12px) !important;
+
+    }
+
+    .whatsapp-floating-mobile .nav-whatsapp-trigger {
+
+        width: 55px !important;
+        height: 55px !important;
+
+        min-width: 55px !important;
+        min-height: 55px !important;
+
+    }
+
+    .whatsapp-floating-mobile .fa-whatsapp {
+
+        font-size: 27px !important;
+
+    }
+
+}
