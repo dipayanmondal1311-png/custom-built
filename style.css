@@ -11260,3 +11260,18 @@ body.contact-page .site-header .nav-logo .brand-tagline {
 
 }
 
+
+/* ==========================================
+   PRELOADER LOGO — TRANSPARENT BACKGROUND FIX
+========================================== */
+
+.preloader-content img {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    object-fit: contain !important;
+    display: block !important;
+}
