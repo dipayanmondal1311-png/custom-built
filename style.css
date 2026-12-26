@@ -11825,3 +11825,74 @@ body.contact-page .site-header .nav-logo .brand-tagline {
 
 }
 
+
+/* ==========================================
+   HEERA PRELOADER — FASTER ANIMATION
+========================================== */
+
+/* Logo reveal */
+.preloader-emblem {
+    animation-duration: .75s !important;
+    animation-delay: 0s !important;
+}
+
+/* Rotating ring */
+.preloader-emblem::after {
+    animation-duration: 2s !important;
+}
+
+/* Logo floating */
+.preloader-emblem img {
+    animation-duration: 2.5s !important;
+}
+
+/* HEERA letters */
+.preloader-brand span {
+    animation-duration: .45s !important;
+}
+
+.preloader-brand span:nth-child(1) {
+    animation-delay: .20s !important;
+}
+
+.preloader-brand span:nth-child(2) {
+    animation-delay: .29s !important;
+}
+
+.preloader-brand span:nth-child(3) {
+    animation-delay: .38s !important;
+}
+
+.preloader-brand span:nth-child(4) {
+    animation-delay: .47s !important;
+}
+
+.preloader-brand span:nth-child(5) {
+    animation-delay: .56s !important;
+}
+
+/* Subtitle */
+.preloader-subtitle {
+    animation-duration: .55s !important;
+    animation-delay: .72s !important;
+}
+
+/* Loading */
+.preloader-loading {
+    animation-duration: .45s !important;
+    animation-delay: .90s !important;
+}
+
+.preloader-loading-line span {
+    animation-duration: 1s !important;
+}
+
+.preloader-loading-label {
+    animation-duration: 1.3s !important;
+}
+
+/* Faster background glow */
+.preloader::before {
+    animation-duration: 3s !important;
+}
+
