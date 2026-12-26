@@ -1688,6 +1688,80 @@ if (whatsappDropdown && whatsappTrigger) {
 }
 
 
+/* ==========================================
+   MOBILE FLOATING WHATSAPP POSITION
+========================================== */
+
+(function () {
+
+    const whatsappDropdown = document.getElementById(
+        "navWhatsappDropdown"
+    );
+
+    const navLinks = document.getElementById("navLinks");
+
+    if (!whatsappDropdown || !navLinks) return;
+
+    const originalParent = whatsappDropdown.parentElement;
+    const originalNextSibling = whatsappDropdown.nextElementSibling;
+
+    const mobileQuery = window.matchMedia("(max-width: 780px)");
+
+    function updateWhatsappPosition() {
+
+        if (mobileQuery.matches) {
+
+            // Move WhatsApp outside mobile navigation
+            document.body.appendChild(whatsappDropdown);
+
+            whatsappDropdown.classList.add(
+                "whatsapp-floating-mobile"
+            );
+
+        } else {
+
+            // Restore original Navbar position
+            whatsappDropdown.classList.remove(
+                "whatsapp-floating-mobile"
+            );
+
+            if (originalNextSibling &&
+                originalNextSibling.parentElement === originalParent) {
+
+                originalParent.insertBefore(
+                    whatsappDropdown,
+                    originalNextSibling
+                );
+
+            } else {
+
+                originalParent.appendChild(whatsappDropdown);
+
+            }
+
+        }
+
+    }
+
+    // Initial positioning
+    updateWhatsappPosition();
+
+    // Update when screen size changes
+    if (mobileQuery.addEventListener) {
+
+        mobileQuery.addEventListener(
+            "change",
+            updateWhatsappPosition
+        );
+
+    } else {
+
+        mobileQuery.addListener(updateWhatsappPosition);
+
+    }
+
+})();
+
 
 /* ==========================================
    WHY CHOOSE US — PREMIUM SCROLL REVEAL
