@@ -11275,3 +11275,553 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     object-fit: contain !important;
     display: block !important;
 }
+
+
+
+/* ==============================================
+   HEERA PHOTOGRAPHY JAIPUR
+   LUXURY CINEMATIC PRELOADER
+================================================ */
+
+
+/* MAIN PRELOADER */
+
+.preloader {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: #080808 !important;
+
+    opacity: 1;
+    visibility: visible;
+
+    overflow: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease !important;
+}
+
+
+/* SUBTLE BACKGROUND GLOW */
+
+.preloader::before {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    background: radial-gradient(
+        circle,
+        rgba(198,161,91,.09),
+        transparent 70%
+    );
+
+    pointer-events: none;
+
+    animation: hpPreloaderGlow 4s ease-in-out infinite alternate;
+}
+
+
+/* MAIN CONTENT */
+
+.preloader-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 0 !important;
+
+    width: 100%;
+    padding: 25px;
+
+    text-align: center;
+
+    background: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* ==============================================
+   01. LOGO ANIMATION
+================================================ */
+
+.preloader-emblem {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 155px;
+    height: 155px;
+
+    margin-bottom: 38px;
+
+    opacity: 0;
+
+    animation:
+        hpLogoReveal 1.5s cubic-bezier(.16,1,.3,1) .15s forwards;
+}
+
+
+/* OUTER GOLDEN CIRCLE */
+
+.preloader-emblem::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid rgba(198,161,91,.35);
+
+    border-radius: 50%;
+}
+
+
+/* ROTATING GOLDEN ORBIT */
+
+.preloader-emblem::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -5px;
+
+    border: 2px solid transparent;
+
+    border-top-color: #C6A15B;
+    border-right-color: rgba(198,161,91,.65);
+
+    border-radius: 50%;
+
+    animation: hpLogoOrbit 3s linear infinite;
+}
+
+
+/* LOGO IMAGE */
+
+.preloader-emblem img {
+    display: block !important;
+
+    width: 125px !important;
+    height: 125px !important;
+
+    max-width: 125px !important;
+    max-height: 125px !important;
+
+    object-fit: contain !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    animation: hpLogoFloat 3s ease-in-out infinite;
+}
+
+
+/* ==============================================
+   02. HEERA LETTER ANIMATION
+================================================ */
+
+.preloader-brand {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    margin: 0;
+
+    color: #E8D5AF;
+
+    font-family: 'Bodoni Moda', serif;
+
+    font-size: clamp(48px, 8vw, 76px);
+
+    font-weight: 600;
+
+    line-height: 1.1;
+
+    letter-spacing: 7px;
+
+    text-shadow:
+        0 3px 0 rgba(198,161,91,.35),
+        0 0 25px rgba(198,161,91,.12);
+}
+
+
+.preloader-brand span {
+    display: inline-block;
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    animation:
+        hpLetterReveal .9s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+
+.preloader-brand span:nth-child(1) {
+    animation-delay: .65s;
+}
+
+.preloader-brand span:nth-child(2) {
+    animation-delay: .78s;
+}
+
+.preloader-brand span:nth-child(3) {
+    animation-delay: .91s;
+}
+
+.preloader-brand span:nth-child(4) {
+    animation-delay: 1.04s;
+}
+
+.preloader-brand span:nth-child(5) {
+    animation-delay: 1.17s;
+}
+
+
+/* ==============================================
+   03. BRAND SUBTITLE
+================================================ */
+
+.preloader-subtitle {
+    margin: 13px 0 0;
+
+    color: #C6A15B;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 6px;
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+    animation:
+        hpSubtitleReveal 1s ease 1.45s forwards;
+}
+
+
+/* ==============================================
+   04. LOADING INDICATOR
+================================================ */
+
+.preloader-loading {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 38px;
+
+    opacity: 0;
+
+    animation:
+        hpLoadingReveal .8s ease 1.75s forwards;
+}
+
+
+.preloader-loading-label {
+    color: #B9A17A;
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    letter-spacing: 7px;
+
+    padding-left: 7px;
+
+    animation: hpLoadingPulse 1.8s ease-in-out infinite;
+}
+
+
+/* LOADING LINE */
+
+.preloader-loading-line {
+    position: relative;
+
+    width: 115px;
+
+    height: 1px;
+
+    overflow: hidden;
+
+    background: rgba(198,161,91,.2);
+}
+
+
+.preloader-loading-line span {
+    position: absolute;
+
+    top: 0;
+    left: -45%;
+
+    width: 45%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #C6A15B,
+        #F5DCA7,
+        transparent
+    );
+
+    animation: hpLoadingLine 1.5s ease-in-out infinite;
+}
+
+
+/* ==============================================
+   05. ANIMATION KEYFRAMES
+================================================ */
+
+@keyframes hpLogoReveal {
+
+    0% {
+        opacity: 0;
+        transform: scale(.72) translateY(25px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+}
+
+
+@keyframes hpLogoOrbit {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+@keyframes hpLogoFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+}
+
+
+@keyframes hpLetterReveal {
+
+    0% {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+}
+
+
+@keyframes hpSubtitleReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        letter-spacing: 2px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 6px;
+    }
+
+}
+
+
+@keyframes hpLoadingReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes hpLoadingPulse {
+
+    0%, 100% {
+        opacity: .45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes hpLoadingLine {
+
+    0% {
+        left: -45%;
+    }
+
+    100% {
+        left: 110%;
+    }
+
+}
+
+
+@keyframes hpPreloaderGlow {
+
+    from {
+        transform: scale(.85);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+}
+
+
+/* ==============================================
+   06. SMOOTH EXIT ANIMATION
+================================================ */
+
+.preloader.loaded {
+
+    opacity: 0 !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease !important;
+
+}
+
+
+/* ==============================================
+   07. MOBILE RESPONSIVENESS
+================================================ */
+
+@media (max-width: 480px) {
+
+    .preloader-emblem {
+        width: 130px;
+        height: 130px;
+
+        margin-bottom: 32px;
+    }
+
+    .preloader-emblem img {
+        width: 105px !important;
+        height: 105px !important;
+    }
+
+    .preloader-brand {
+        font-size: 53px;
+        gap: 2px;
+        letter-spacing: 4px;
+    }
+
+    .preloader-subtitle {
+        font-size: 8px;
+        letter-spacing: 4px;
+    }
+
+    .preloader-loading {
+        margin-top: 32px;
+    }
+
+}
+
+
+/* ==============================================
+   08. ACCESSIBILITY
+================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .preloader *,
+    .preloader *::before,
+    .preloader *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .preloader-emblem,
+    .preloader-brand span,
+    .preloader-subtitle,
+    .preloader-loading {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+    }
+
+}
+
