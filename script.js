@@ -2319,3 +2319,63 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(santa);
 
 });
+
+/* ==========================================
+   HEERA — GLOBAL SANTA FLIGHT SYSTEM
+   Works across every website page
+========================================== */
+
+(() => {
+
+    function initHeeraSanta() {
+
+        // Prevent duplicate Santa
+        if (document.getElementById("hpSantaFlight")) {
+            return;
+        }
+
+        // Respect reduced motion preference
+        if (
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) {
+            return;
+        }
+
+        const santa = document.createElement("img");
+
+        santa.id = "hpSantaFlight";
+
+        santa.src = "images/santa-sleigh.png";
+
+        santa.alt = "";
+
+        santa.setAttribute("aria-hidden", "true");
+
+        santa.draggable = false;
+
+        santa.onerror = () => {
+            santa.remove();
+            console.warn("Heera Santa artwork could not load.");
+        };
+
+        document.body.appendChild(santa);
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initHeeraSanta,
+            { once: true }
+        );
+
+    } else {
+
+        initHeeraSanta();
+
+    }
+
+})();
