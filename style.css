@@ -12178,63 +12178,6 @@ body.contact-page .site-header .nav-logo .brand-tagline {
 }
 
 /* ==========================================
-   HEERA — CINEMATIC SANTA FLIGHT
-========================================== */
-
-.hp-santa-flight {
-    position: fixed;
-    top: 13%;
-    left: -350px;
-    z-index: 850;
-    pointer-events: none;
-    white-space: nowrap;
-    font-size: clamp(38px, 5vw, 65px);
-    filter:
-        drop-shadow(0 0 12px rgba(255, 215, 140, .45))
-        drop-shadow(0 0 25px rgba(255, 255, 255, .15));
-    animation: hpSantaJourney 18s linear infinite;
-}
-
-@keyframes hpSantaJourney {
-    0% {
-        transform: translate(-10vw, 0) rotate(-5deg);
-        opacity: 0;
-    }
-
-    8% {
-        opacity: 1;
-    }
-
-    45% {
-        transform: translate(65vw, 22vh) rotate(2deg);
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translate(150vw, -5vh) rotate(-5deg);
-        opacity: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    .hp-santa-flight {
-        top: 18%;
-        font-size: 38px;
-        animation-duration: 15s;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hp-santa-flight {
-        display: none;
-    }
-}
-
-/* ==========================================
    HEERA — REALISTIC FLYING SANTA
 ========================================== */
 
