@@ -1861,3 +1861,441 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+/* =====================================================
+   HEERA PHOTOGRAPHY JAIPUR
+   GLOBAL PREMIUM WINTER ENGINE
+   Runs automatically on EVERY HTML page
+===================================================== */
+
+(() => {
+
+    "use strict";
+
+    function initHeeraWinter() {
+
+        /* Prevent duplicate initialization */
+
+        if (document.getElementById("hpWinterSnow")) return;
+
+
+        /* ==========================================
+           SETTINGS
+        ========================================== */
+
+        const SETTINGS = {
+            snowCount: window.innerWidth < 768 ? 48 : 85,
+            minSize: 0.8,
+            maxSize: 3.2,
+            minSpeed: 0.45,
+            maxSpeed: 1.5,
+            wind: 0.25,
+            opacity: 0.75
+        };
+
+
+        /* ==========================================
+           ACCESSIBILITY
+        ========================================== */
+
+        const motionPreference = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        if (motionPreference.matches) return;
+
+
+        /* ==========================================
+           CREATE CANVAS AUTOMATICALLY
+        ========================================== */
+
+        const canvas = document.createElement("canvas");
+
+        canvas.id = "hpWinterSnow";
+
+        canvas.setAttribute("aria-hidden", "true");
+
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext("2d");
+
+        if (!ctx) {
+            canvas.remove();
+            return;
+        }
+
+
+        /* ==========================================
+           VARIABLES
+        ========================================== */
+
+        let width = 0;
+        let height = 0;
+
+        let snowflakes = [];
+
+        let animationFrame = null;
+
+        let isPaused = false;
+
+
+        /* ==========================================
+           RANDOM FUNCTION
+        ========================================== */
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+
+        /* ==========================================
+           CANVAS RESIZE
+        ========================================== */
+
+        function resizeCanvas() {
+
+            const dpr = Math.min(
+                window.devicePixelRatio || 1,
+                1.5
+            );
+
+            width = window.innerWidth;
+
+            height = window.innerHeight;
+
+            canvas.width = width * dpr;
+
+            canvas.height = height * dpr;
+
+            canvas.style.width = width + "px";
+
+            canvas.style.height = height + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            createSnowflakes();
+
+        }
+
+
+        /* ==========================================
+           CREATE SNOW PARTICLES
+        ========================================== */
+
+        function createSnowflakes() {
+
+            snowflakes = [];
+
+            const count = SETTINGS.snowCount;
+
+            for (let i = 0; i < count; i++) {
+
+                snowflakes.push({
+
+                    x: random(0, width),
+
+                    y: random(-height, height),
+
+                    size: random(
+                        SETTINGS.minSize,
+                        SETTINGS.maxSize
+                    ),
+
+                    speed: random(
+                        SETTINGS.minSpeed,
+                        SETTINGS.maxSpeed
+                    ),
+
+                    opacity: random(
+                        0.3,
+                        SETTINGS.opacity
+                    ),
+
+                    wind: random(-0.25, 0.25),
+
+                    phase: random(0, Math.PI * 2),
+
+                    swing: random(0.2, 0.65)
+
+                });
+
+            }
+
+        }
+
+
+        /* ==========================================
+           DRAW SNOW
+        ========================================== */
+
+        function drawSnowflake(snow) {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                snow.x,
+                snow.y,
+                snow.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                `rgba(255,255,255,${snow.opacity})`;
+
+            ctx.shadowBlur = snow.size * 2.5;
+
+            ctx.shadowColor =
+                "rgba(225,240,255,0.45)";
+
+            ctx.fill();
+
+        }
+
+
+        /* ==========================================
+           UPDATE SNOW POSITION
+        ========================================== */
+
+        function updateSnowflake(snow, time) {
+
+            snow.y += snow.speed;
+
+            snow.x +=
+                SETTINGS.wind +
+                snow.wind +
+                Math.sin(
+                    time * 0.0007 + snow.phase
+                ) * snow.swing;
+
+
+            if (snow.y > height + 10) {
+
+                snow.y = -10;
+
+                snow.x = random(0, width);
+
+            }
+
+
+            if (snow.x > width + 10) {
+
+                snow.x = -10;
+
+            }
+
+            if (snow.x < -10) {
+
+                snow.x = width + 10;
+
+            }
+
+        }
+
+
+        /* ==========================================
+           ANIMATION ENGINE
+        ========================================== */
+
+        function animate(time) {
+
+            if (isPaused) return;
+
+            ctx.clearRect(0, 0, width, height);
+
+            snowflakes.forEach(snow => {
+
+                updateSnowflake(snow, time);
+
+                drawSnowflake(snow);
+
+            });
+
+            ctx.shadowBlur = 0;
+
+            animationFrame =
+                requestAnimationFrame(animate);
+
+        }
+
+
+        /* ==========================================
+           AUTO SNOW ACCUMULATION ON BUTTONS
+        ========================================== */
+
+        function addButtonSnow() {
+
+            const buttons = document.querySelectorAll(
+                ".btn, .nav-contact-btn, button[type='submit']"
+            );
+
+            buttons.forEach(button => {
+
+                if (button.classList.contains("hp-winter-button")) {
+                    return;
+                }
+
+                button.classList.add("hp-winter-button");
+
+                const snowCap = document.createElement("span");
+
+                snowCap.className = "hp-snow-cap";
+
+                snowCap.setAttribute("aria-hidden", "true");
+
+                button.appendChild(snowCap);
+
+            });
+
+        }
+
+
+        /* ==========================================
+           NAVBAR FROST
+        ========================================== */
+
+        document.querySelectorAll(".navbar").forEach(navbar => {
+
+            navbar.classList.add("hp-winter-frost");
+
+        });
+
+
+        /* ==========================================
+           SELECTED CARD FROST
+        ========================================== */
+
+        document.querySelectorAll(
+            ".service-card, .portfolio-card, .testimonial-card"
+        ).forEach(card => {
+
+            card.classList.add("hp-winter-card");
+
+        });
+
+
+        /* ==========================================
+           INITIALIZE BUTTONS
+        ========================================== */
+
+        addButtonSnow();
+
+
+        /* ==========================================
+           HANDLE PAGE VISIBILITY
+        ========================================== */
+
+        function handleVisibility() {
+
+            if (document.hidden) {
+
+                isPaused = true;
+
+                cancelAnimationFrame(animationFrame);
+
+            } else {
+
+                isPaused = false;
+
+                cancelAnimationFrame(animationFrame);
+
+                animationFrame =
+                    requestAnimationFrame(animate);
+
+            }
+
+        }
+
+
+        /* ==========================================
+           RESPONSIVE RESIZE
+        ========================================== */
+
+        let resizeTimer;
+
+        window.addEventListener("resize", () => {
+
+            clearTimeout(resizeTimer);
+
+            resizeTimer = setTimeout(() => {
+
+                SETTINGS.snowCount =
+                    window.innerWidth < 768 ? 48 : 85;
+
+                resizeCanvas();
+
+            }, 150);
+
+        }, { passive: true });
+
+
+        /* ==========================================
+           START WINTER EXPERIENCE
+        ========================================== */
+
+        resizeCanvas();
+
+        animationFrame =
+            requestAnimationFrame(animate);
+
+        document.addEventListener(
+            "visibilitychange",
+            handleVisibility
+        );
+
+
+        /* ==========================================
+           ACCESSIBILITY LIVE CHANGE
+        ========================================== */
+
+        motionPreference.addEventListener("change", event => {
+
+            if (event.matches) {
+
+                isPaused = true;
+
+                cancelAnimationFrame(animationFrame);
+
+                canvas.remove();
+
+            } else {
+
+                if (!canvas.isConnected) {
+
+                    document.body.appendChild(canvas);
+
+                }
+
+                isPaused = false;
+
+                resizeCanvas();
+
+                animationFrame =
+                    requestAnimationFrame(animate);
+
+            }
+
+        });
+
+    }
+
+
+    /* ==========================================
+       DOM READY
+    ========================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initHeeraWinter,
+            { once: true }
+        );
+
+    } else {
+
+        initHeeraWinter();
+
+    }
+
+})();
