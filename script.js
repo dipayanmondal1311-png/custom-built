@@ -2300,26 +2300,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 })();
 
-
-/* ==========================================
-   HEERA — GLOBAL SANTA ANIMATION
-========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    if (document.querySelector(".hp-santa-flight")) return;
-
-    const santa = document.createElement("div");
-
-    santa.className = "hp-santa-flight";
-    santa.setAttribute("aria-hidden", "true");
-
-    santa.innerHTML = "🦌 🦌 🛷 🎅";
-
-    document.body.appendChild(santa);
-
-});
-
 /* ==========================================
    HEERA — GLOBAL SANTA FLIGHT SYSTEM
    Works across every website page
