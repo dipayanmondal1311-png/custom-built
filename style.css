@@ -12233,3 +12233,76 @@ body.contact-page .site-header .nav-logo .brand-tagline {
         display: none;
     }
 }
+
+/* ==========================================
+   HEERA — REALISTIC FLYING SANTA
+========================================== */
+
+#hpSantaFlight {
+    position: fixed;
+    top: 12%;
+    left: -550px;
+    width: clamp(300px, 42vw, 620px);
+    height: auto;
+    z-index: 850;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 12px rgba(255, 190, 75, .35))
+        drop-shadow(0 0 25px rgba(255, 190, 75, .18));
+
+    animation: hpSantaFly 22s linear infinite;
+    will-change: transform;
+}
+
+@keyframes hpSantaFly {
+
+    0% {
+        transform: translate3d(-5vw, 0, 0) rotate(-3deg);
+        opacity: 0;
+    }
+
+    7% {
+        opacity: 1;
+    }
+
+    25% {
+        transform: translate3d(35vw, 5vh, 0) rotate(1deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate3d(75vw, -2vh, 0) rotate(-1deg);
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(155vw, 3vh, 0) rotate(2deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+
+    #hpSantaFlight {
+        width: 330px;
+        top: 15%;
+        animation-duration: 18s;
+    }
+
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    #hpSantaFlight {
+        display: none !important;
+        animation: none !important;
+    }
+
+}
