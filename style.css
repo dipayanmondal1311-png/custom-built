@@ -12065,3 +12065,110 @@ body.contact-page .site-header .nav-logo .brand-tagline {
     display: none !important;
 }
 
+
+/* =====================================================
+   HEERA PHOTOGRAPHY JAIPUR
+   GLOBAL PREMIUM WINTER EXPERIENCE
+   Applies to ALL website pages
+===================================================== */
+
+/* GLOBAL SNOWFALL CANVAS */
+
+#hpWinterSnow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 800;
+    opacity: 1;
+}
+
+/* ==========================================
+   AUTOMATIC SNOW ACCUMULATION
+   Applied through JavaScript
+========================================== */
+
+.hp-winter-button {
+    position: relative !important;
+    isolation: isolate;
+}
+
+/* Snow resting on button's upper edge */
+
+.hp-snow-cap {
+    position: absolute;
+    top: -4px;
+    left: 7%;
+    width: 86%;
+    height: 8px;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 100%,
+            #ffffff 0%,
+            #f3f6fa 55%,
+            rgba(235,243,250,.75) 100%
+        );
+
+    border-radius: 60% 60% 35% 35% / 100% 100% 35% 35%;
+
+    box-shadow:
+        0 1px 4px rgba(255,255,255,.22),
+        0 0 8px rgba(220,235,255,.12);
+
+    opacity: .85;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Small hanging snow drops */
+
+.hp-snow-cap::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 22%;
+
+    width: 4px;
+    height: 4px;
+
+    background: #edf4fa;
+    border-radius: 0 0 70% 70%;
+
+    box-shadow:
+        35px 1px 0 -1px #ffffff,
+        76px 0 0 -1px #e8f0f7,
+        115px 1px 0 -1px #ffffff;
+}
+
+/* ==========================================
+   SUBTLE FROST ON NAVBAR
+========================================== */
+
+.navbar.hp-winter-frost {
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.10),
+        0 5px 22px rgba(210,230,255,.035);
+}
+
+/* ==========================================
+   FROST ON SELECTED CARDS
+========================================== */
+
+.hp-winter-card {
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.09),
+        0 0 14px rgba(220,235,255,.025);
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    #hpWinterSnow {
+        display: none !important;
+    }
+}
