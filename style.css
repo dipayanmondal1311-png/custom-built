@@ -12172,3 +12172,7 @@ body.contact-page .site-header .nav-logo .brand-tagline {
         display: none !important;
     }
 }
+
+.hp-winter-button {
+    overflow: visible !important;
+}
