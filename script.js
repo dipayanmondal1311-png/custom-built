@@ -1884,7 +1884,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ========================================== */
 
         const SETTINGS = {
-            snowCount: window.innerWidth < 768 ? 48 : 85,
+            snowCount: window.innerWidth < 768 ? 20 : 35,
             minSize: 1.3,
             maxSize: 3.2,
             minSpeed: 0.45,
@@ -2043,8 +2043,8 @@ function drawSnowflake(snow) {
     ctx.lineWidth = Math.max(0.65, snow.size * 0.22);
     ctx.lineCap = "round";
 
-    ctx.shadowBlur = snow.size * 2;
-    ctx.shadowColor = "rgba(225,240,255,0.55)";
+    ctx.shadowBlur = 0;
+   ctx.shadowColor = "transparent";
 
     for (let i = 0; i < 6; i++) {
 
