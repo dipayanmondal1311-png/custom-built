@@ -2027,31 +2027,65 @@ document.addEventListener("DOMContentLoaded", () => {
         /* ==========================================
            DRAW SNOW
         ========================================== */
+function drawSnowflake(snow) {
 
-        function drawSnowflake(snow) {
+    ctx.save();
+
+    ctx.translate(snow.x, snow.y);
+
+    const rotation = snow.phase + performance.now() * 0.00015;
+
+    ctx.rotate(rotation);
+
+    const radius = snow.size * 2.2;
+
+    ctx.strokeStyle = `rgba(255,255,255,${snow.opacity})`;
+    ctx.lineWidth = Math.max(0.65, snow.size * 0.22);
+    ctx.lineCap = "round";
+
+    ctx.shadowBlur = snow.size * 2;
+    ctx.shadowColor = "rgba(225,240,255,0.55)";
+
+    for (let i = 0; i < 6; i++) {
+
+        const angle = (Math.PI / 3) * i;
+
+        const endX = Math.cos(angle) * radius;
+        const endY = Math.sin(angle) * radius;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        const branchLength = radius * 0.38;
+        const branchStart = 0.55;
+
+        for (let side of [-1, 1]) {
+
+            const bx = Math.cos(angle) * radius * branchStart;
+            const by = Math.sin(angle) * radius * branchStart;
+
+            const branchAngle = angle + side * Math.PI / 3.5;
 
             ctx.beginPath();
 
-            ctx.arc(
-                snow.x,
-                snow.y,
-                snow.size,
-                0,
-                Math.PI * 2
+            ctx.moveTo(bx, by);
+
+            ctx.lineTo(
+                bx + Math.cos(branchAngle) * branchLength,
+                by + Math.sin(branchAngle) * branchLength
             );
 
-            ctx.fillStyle =
-                `rgba(255,255,255,${snow.opacity})`;
-
-            ctx.shadowBlur = snow.size * 2.5;
-
-            ctx.shadowColor =
-                "rgba(225,240,255,0.45)";
-
-            ctx.fill();
+            ctx.stroke();
 
         }
 
+    }
+
+    ctx.restore();
+
+}
 
         /* ==========================================
            UPDATE SNOW POSITION
@@ -2278,91 +2312,27 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
+       if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initHeeraWinter,
+            { once: true }
+        );
+
+    } else {
+
+        initHeeraWinter();
+
+    }
+
+})();
 
 
  /* ==========================================
    DRAW REALISTIC SNOWFLAKES
 ========================================== */
 
-function drawSnowflake(snow) {
-
-    ctx.save();
-
-    ctx.translate(snow.x, snow.y);
-
-    // Slight rotation for natural appearance
-    const rotation =
-        snow.phase + performance.now() * 0.00015;
-
-    ctx.rotate(rotation);
-
-    const radius = snow.size * 2.2;
-
-    ctx.strokeStyle =
-        `rgba(255,255,255,${snow.opacity})`;
-
-    ctx.lineWidth = Math.max(0.65, snow.size * 0.22);
-
-    ctx.lineCap = "round";
-
-    ctx.shadowBlur = snow.size * 2;
-
-    ctx.shadowColor =
-        "rgba(225,240,255,0.55)";
-
-
-    // Six main snowflake arms
-    for (let i = 0; i < 6; i++) {
-
-        const angle = (Math.PI / 3) * i;
-
-        const endX = Math.cos(angle) * radius;
-        const endY = Math.sin(angle) * radius;
-
-        // Main branch
-        ctx.beginPath();
-
-        ctx.moveTo(0, 0);
-
-        ctx.lineTo(endX, endY);
-
-        ctx.stroke();
-
-
-        // Small side branches
-        const branchLength = radius * 0.38;
-
-        const branchStart = 0.55;
-
-        for (let side of [-1, 1]) {
-
-            const bx =
-                Math.cos(angle) * radius * branchStart;
-
-            const by =
-                Math.sin(angle) * radius * branchStart;
-
-            const branchAngle =
-                angle + side * Math.PI / 3.5;
-
-            ctx.beginPath();
-
-            ctx.moveTo(bx, by);
-
-            ctx.lineTo(
-                bx + Math.cos(branchAngle) * branchLength,
-                by + Math.sin(branchAngle) * branchLength
-            );
-
-            ctx.stroke();
-
-        }
-
-    }
-
-    ctx.restore();
-
-}
 
 /* ==========================================
    HEERA — GLOBAL SANTA FLIGHT SYSTEM
