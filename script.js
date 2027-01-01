@@ -1885,7 +1885,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const SETTINGS = {
             snowCount: window.innerWidth < 768 ? 48 : 85,
-            minSize: 0.8,
+            minSize: 1.3,
             maxSize: 3.2,
             minSpeed: 0.45,
             maxSpeed: 1.5,
@@ -2280,25 +2280,89 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* ==========================================
-       DOM READY
-    ========================================== */
+ /* ==========================================
+   DRAW REALISTIC SNOWFLAKES
+========================================== */
 
-    if (document.readyState === "loading") {
+function drawSnowflake(snow) {
 
-        document.addEventListener(
-            "DOMContentLoaded",
-            initHeeraWinter,
-            { once: true }
-        );
+    ctx.save();
 
-    } else {
+    ctx.translate(snow.x, snow.y);
 
-        initHeeraWinter();
+    // Slight rotation for natural appearance
+    const rotation =
+        snow.phase + performance.now() * 0.00015;
+
+    ctx.rotate(rotation);
+
+    const radius = snow.size * 2.2;
+
+    ctx.strokeStyle =
+        `rgba(255,255,255,${snow.opacity})`;
+
+    ctx.lineWidth = Math.max(0.65, snow.size * 0.22);
+
+    ctx.lineCap = "round";
+
+    ctx.shadowBlur = snow.size * 2;
+
+    ctx.shadowColor =
+        "rgba(225,240,255,0.55)";
+
+
+    // Six main snowflake arms
+    for (let i = 0; i < 6; i++) {
+
+        const angle = (Math.PI / 3) * i;
+
+        const endX = Math.cos(angle) * radius;
+        const endY = Math.sin(angle) * radius;
+
+        // Main branch
+        ctx.beginPath();
+
+        ctx.moveTo(0, 0);
+
+        ctx.lineTo(endX, endY);
+
+        ctx.stroke();
+
+
+        // Small side branches
+        const branchLength = radius * 0.38;
+
+        const branchStart = 0.55;
+
+        for (let side of [-1, 1]) {
+
+            const bx =
+                Math.cos(angle) * radius * branchStart;
+
+            const by =
+                Math.sin(angle) * radius * branchStart;
+
+            const branchAngle =
+                angle + side * Math.PI / 3.5;
+
+            ctx.beginPath();
+
+            ctx.moveTo(bx, by);
+
+            ctx.lineTo(
+                bx + Math.cos(branchAngle) * branchLength,
+                by + Math.sin(branchAngle) * branchLength
+            );
+
+            ctx.stroke();
+
+        }
 
     }
 
-})();
+    ctx.restore();
+
+}
 
 /* ==========================================
    HEERA — GLOBAL SANTA FLIGHT SYSTEM
